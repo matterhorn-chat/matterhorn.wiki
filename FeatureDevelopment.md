@@ -6,7 +6,7 @@ This page is used to track the progress of developing feature ideas, collecting 
 Each section will provide some information about a feature proposal:
 
  * **Decision**: What is the status of our decision to implement the feature? Some classifications might include:
-   * **Ready: we've determined that we have everything we need to create tickets and begin work.
+   * **Ready**: we've determined that we have everything we need to create tickets and begin work.
    * **Needs investigation**: more context is needed before a clear implementation plan can be proposed.
    * **Needs alignment**: there may not yet be Matterhorn development team alignment on the proposed feature or its scope.
  * **Approach**: what is the proposed approach to implement the feature?
