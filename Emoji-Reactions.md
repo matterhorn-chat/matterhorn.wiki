@@ -1,1 +1,1 @@
-Associated with [#301](https://github.com/matterhorn-chat/matterhorn/issues/301)
+Associated with issue [#301](https://github.com/matterhorn-chat/matterhorn/issues/301), which proposes a reaction feature underneath `C-s`.
