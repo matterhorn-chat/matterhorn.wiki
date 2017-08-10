@@ -23,8 +23,6 @@ Feature pages will provide some information about a feature proposal:
 Feature Pages
 =============
 
- * [[Feature Development|FeatureDevelopment]]
- * Features
-     * [[Emoji Reactions]]
-     * [[Channel History Search]]
-     * [[API V4 Code Generation]]
+ * [[Emoji Reactions]]
+ * [[Channel History Search]]
+ * [[API V4 Code Generation]]
