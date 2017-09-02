@@ -26,3 +26,4 @@ Feature Pages
  * [[Emoji Reactions]]
  * [[Channel History Search]]
  * [[API V4 Code Generation]]
+ * [[User Name Configurability]]
