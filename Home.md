@@ -27,3 +27,4 @@ Feature Pages
  * [[Channel History Search]]
  * [[API V4 Code Generation]]
  * [[User Name Configurability]]
+ * [[Multiple Sessions]]
