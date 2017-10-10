@@ -21,3 +21,119 @@ Relevant Tickets
 
 ## Initial Investigation and Issues
 
+### Scenarios
+
+  Message presence and incorporation into the client's message list
+  affects or is affected by the following operations:
+
+  * Startup
+  * [b] Reconnection
+  * [b] Channel Selection
+  * [a] Message arrival
+  * [a] Message editing
+  * [a] Message deletion
+  * [b] Scrollback fetching
+  * Locate a message in original context - Fetch original message and
+    surrounding messages, where original is, for example, identified
+    via search or flagged message.
+
+  where
+ 
+    [a] = add remove/update single message in history
+    [b] = add batch of messages
+
+### Considerations
+
+  1. Messages are identified by ID, but the ID is random and only
+     comparable for equality, not ordering or prediction.
+
+  2. Messages are ordered by timestamp, although there may be multiple
+     messages for a particular timestamp.
+
+  3. The Mattermost API describes each message in isolation and does
+     not identify a relationship with other messages.  An ordering can
+     be inferred from the timestamp, but messages do not explicitly
+     identify their preceeding or following message.
+
+  4. Due to #1 and #3 above, the only way to identify that two ranges
+     of messages are adjacent is for those ranges to have actual
+     overlap that can be identified by comparing the message ID's for
+     equality.  
+
+     There is an API operation that allows "fetch messages following
+     ID n" but the results must still be compared to a subsequent
+     range for equality to determine if the results are contiguous to
+     a following range.
+
+  5. Adding the most recent messages to the current channel is the
+     most frequently occurring case. It is highly probable that the
+     WebSocket indication of a new message is contiguous to the last
+     message known for the channel, but due to #3, it is impossible to
+     know for sure that there weren't missed WebSocket new message
+     indications.
+
+### Approaches
+
+  There have been two approaches to this discussed at this point: (1)
+  message blocks, or (2) "unknown" message entries.
+
+#### Message Blocks
+
+  In this implementation, each batch of known contiguous messages is
+  kept in a message block.  There may be multiple message blocks, and
+  the boundaries between them represent an area that may be missing
+  messages.
+
+  When a fetch is performed that has an overlap with both message
+  blocks, those blocks can be joined together.
+
+##### Disadvantages
+
+  * Requires another level of message management... a list of blocks,
+    where each block is a list of messages.
+
+  * No way to distinguish (at the beginning or end of history) between
+    "unknown beyond here" and "server said this is the end".
+
+  * To handle Consideration #5 above requires either the full
+    assumption of contiguity (i.e. no missing WebSocket indications),
+    or else each new WebSocket message must be placed into its own
+    block until other operations confirm the contiguity of the blocks.
+
+#### "Unknown" message entries
+
+  In this implementation, a new message type is inserted into the
+  message list representing a range where each entry represents a
+  point at which the client cannot be sure if there are messages
+  missing (i.e. an "unknown" entry represents 0 or more actual
+  messages that the server has and that the client doesn't).
+
+  As message fetches reveal the adjacency of messages, these "unknown"
+  message entries can be removed.  This includes the end or beginning
+  of channel history, allowing for distinction between "unknown and
+  possibly missing" v.s. "confirmed nothing is here".
+
+##### Advantages
+
+  * Simple pattern-match on message type instead of handling a
+    doubly-nested message data store.
+
+  * Consideration #5 above can be handled by using a variation of the
+    "unknown" type (the "unlikely missing" type?) which can be ignored
+    for most operations but which factor into anything that will be
+    performing contiguity checks with the server, and/or other
+    heuristics (e.g. background verification via timer).
+
+##### Disadvantages
+
+  * Must be sure to insert these at the right places and times in the
+    message history.
+
+  * Individual message add cannot remove these, only batched message
+    add because the batch is known to be contiguous [note: this
+    restriction appies to the message block approach as well].
+
+### Status
+
+  Still discussing, but leaning toward the "Unknown" message entry
+  approach.
