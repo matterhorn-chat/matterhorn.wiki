@@ -89,6 +89,13 @@ Relevant Tickets
        laptop, the WebSocket is still valid with no indication of disconnect
        *or* dropped messages).
 
+     * [JTD] For (a), what do you mean by "actively indicated"? For (b),
+       the websocket state *is* the connection state, and if the
+       websocket appears valid but isn't, we will eventually discover
+       that (due to e.g. timeouts or socket exceptions). And when it is
+       in this apparently-working-but-not-really state, we won't receive
+       messages anyway.
+
 ### Approaches
 
   There have been two approaches to this discussed at this point: (1)
