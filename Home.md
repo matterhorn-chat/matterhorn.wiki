@@ -28,3 +28,4 @@ Feature Pages
  * [[API V4 Code Generation]]
  * [[User Name Configurability]]
  * [[Multiple Sessions]]
+ * [[Message Management]]
