@@ -72,6 +72,15 @@ Relevant Tickets
      know for sure that there weren't missed WebSocket new message
      indications.
 
+     * [JTD] I think relying on message timestamps as the definitive
+       ordering is okay to do, and that as long as the websocket is not
+       disconnected, that means we can safely assume that messages A and
+       B arriving in that order means that A came first. So I think an
+       assumption of contiguity is okay as long as the websocket stays
+       up, and when it goes down, we can consider that a "break" in
+       known message history that should be checked via an API request
+       once the connection comes back up.
+
 ### Approaches
 
   There have been two approaches to this discussed at this point: (1)
