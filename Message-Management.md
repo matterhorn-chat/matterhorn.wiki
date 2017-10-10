@@ -81,6 +81,14 @@ Relevant Tickets
        known message history that should be checked via an API request
        once the connection comes back up.
 
+     * [KWQ] We should ensure that WebSocket connectivity is (a) actively 
+       indicated to Matterhorn from the mattermost-api, and (b) that the message
+       delivery characteristics of the WebSocket align with the overall
+       connection state (i.e. I can't close my laptop for 5 minutes to go
+       to a meeting and a message delivery times out, but on re-opening the
+       laptop, the WebSocket is still valid with no indication of disconnect
+       *or* dropped messages).
+
 ### Approaches
 
   There have been two approaches to this discussed at this point: (1)
