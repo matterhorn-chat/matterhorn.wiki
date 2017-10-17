@@ -96,6 +96,13 @@ Relevant Tickets
        in this apparently-working-but-not-really state, we won't receive
        messages anyway.
 
+     * [KWQ] These may already be extant behavior, I'm just blue-skying
+       potential issues.  For (a), I mean that the Mattermost-api package
+       doesn't internally detect a WebSocket closure and automatically 
+       perform a WebSocket reconnect in a way that Matterhorn isn't aware
+       of this, because then there's a potential for messages to have
+       been missed without Matterhorn being aware of it.
+
 ### Approaches
 
   There have been two approaches to this discussed at this point: (1)
