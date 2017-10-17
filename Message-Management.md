@@ -159,5 +159,57 @@ Relevant Tickets
 
 ### Status
 
-  Still discussing, but leaning toward the "Unknown" message entry
-  approach.
+Our plan is as follows:
+
+ * Add a new `Gap` constructor to the `Message` type to represent
+   message timeline discontinuities. The constructor must take a
+   `UTCTime` (server time) to facilitate its sorting in the message
+   sequence.
+
+ * Upon startup, all channels implicitly contain a `Gap`.
+
+ * When we receive a notification that the user has been added to a new
+   channel, the new channel's message sequence should initially be
+   `[Gap]`.
+
+ * Upon websocket disconnection, all channels get a new `Gap` entry
+   inserted at the end of their `Message` sequences.
+
+ * Upon websocket reconnection or upon channel selection:
+
+   If the current channel (in the reconnection case) or the
+   newly-selected channel (in the channel selection case) has a `Gap` as
+   the most recent message entry, it undergoes discontinuity resolution
+   where its most recent `Gap` entry causes a server message list fetch.
+
+ * To resolve a gap upon reconnection, we will fetch messages backward
+   in time from the discontinuity. If message fetching gets us messages
+   that overlap with existing ones, the discontinuity will be removed.
+   Otherwise it will be preserved.
+
+   - We also want to ensure that when a gap fetch is underway, we don't
+     queue up more fetches (e.g. if the user switches away from the
+     channel in question and back again before the fetch has finished).
+     To deal with this we can store some additional status information
+     in the channel state to help us track whether a fetch is pending.
+
+ * When rendering gaps in the message sequence:
+   - Gaps at the end (the most recent entry of sequences) should be
+     rendered if the client's connection state is "disconnected." In
+     this case they should be rendered to indicate that the client is
+     disconnected and that the client will load more messages once it
+     has reconnected. (Aside: investigate replacing existing
+     "loading..." message with logic that uses the fetch status
+     mentioned in the previous bullet point.)
+   - Gaps at other message sequence locations should be rendered to
+     indicate a message gap, e.g., "<<< More messages here >>>"
+
+ * In message selection mode, render gaps as two-row-high items with the
+   top row displayed as "Fetch more messages (down arrow)" and the
+   bottom row as "Fetch more messages (up arrow)". Keystrokes for each
+   should be added to message selection mode to trigger the appropriate
+   fetches.
+
+ * Investigate the impact of these changes on:
+   - https://github.com/matterhorn-chat/matterhorn/issues/278
+   - https://github.com/matterhorn-chat/matterhorn/issues/279
