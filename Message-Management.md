@@ -103,6 +103,11 @@ Relevant Tickets
        of this, because then there's a potential for messages to have
        been missed without Matterhorn being aware of it.
 
+     * Resolution: the API library does not transparently reconnect
+       websockets, so since the calling application must do so, we
+       decided to assume that a continuous websocket connection implies
+       contiguous messages as they arrive.
+
 ### Approaches
 
   There have been two approaches to this discussed at this point: (1)
@@ -166,7 +171,8 @@ Relevant Tickets
 
 ### Status
 
-Our plan is as follows:
+We are going to use the `Unknown message entries` approach described
+above. Our plan is as follows:
 
  * Add a new `Gap` constructor to the `Message` type to represent
    message timeline discontinuities. The constructor must take a
