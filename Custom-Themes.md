@@ -53,6 +53,9 @@ Roughly in order of implementation:
 * Also ensure that themes can specify attributes for Skylighting-driven
   syntax highlighting.
 
+* Also ensure that themes can specify attributes for indexed username
+  attributes that are used for hash-based username highlighting.
+
 * Write data types, parsers, and serializers for a human-readable string
   representation of Vty colors and styles to be used in theme files.
   E.g., `someElement.fg = blue`, `someElement.bg = black`,
