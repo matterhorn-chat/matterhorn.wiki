@@ -50,6 +50,9 @@ Roughly in order of implementation:
 
 * Document the theme attributes.
 
+* Write data types, parsers, and serializers for a human-readable string
+  representation of Vty colors and styles to be used in theme files.
+
 * Upgrade to the bidirectional API of `config-ini` to support reading
   and then re-writing theme files.
 
