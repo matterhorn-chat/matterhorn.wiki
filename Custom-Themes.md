@@ -40,21 +40,22 @@ Features
 
 Roughly in order of implementation:
 
-* Refactor internal theme representation to require each theme attribute
-  name to also include documentation on which part of the UI it affects.
-  The concern here is that we'll need to communicate this to users who
-  want to make their own themes, and we have to document it somewhere.
-  If we document it in the code, that ensures we'll never forget to do
-  it and it enables us to include the documentation in generated theme
-  files (see below).
+* (done) Refactor internal theme representation to require each theme
+  attribute name to also include documentation on which part of the UI
+  it affects. The concern here is that we'll need to communicate this
+  to users who want to make their own themes, and we have to document
+  it somewhere. If we document it in the code, that ensures we'll never
+  forget to do it and it enables us to include the documentation in
+  generated theme files (see below).
 
-* Document the theme attributes.
+* (done) Document the theme attributes.
 
-* Also ensure that themes can specify attributes for Skylighting-driven
-  syntax highlighting.
+* (done) Also ensure that themes can specify attributes for
+  Skylighting-driven syntax highlighting.
 
-* Also ensure that themes can specify attributes for indexed username
-  attributes that are used for hash-based username highlighting.
+* (done) Also ensure that themes can specify attributes for indexed
+  username attributes that are used for hash-based username
+  highlighting.
 
 * Write data types, parsers, and serializers for a human-readable string
   representation of Vty colors and styles to be used in theme files.
