@@ -29,3 +29,4 @@ Feature Pages
  * [[User Name Configurability]]
  * [[Multiple Sessions]]
  * [[Message Management]]
+ * [[Custom Themes]]
