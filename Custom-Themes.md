@@ -50,6 +50,9 @@ Roughly in order of implementation:
 
 * Document the theme attributes.
 
+* Also ensure that themes can specify attributes for Skylighting-driven
+  syntax highlighting.
+
 * Write data types, parsers, and serializers for a human-readable string
   representation of Vty colors and styles to be used in theme files.
   E.g., `someElement.fg = blue`, `someElement.bg = black`,
