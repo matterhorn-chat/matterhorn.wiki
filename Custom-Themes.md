@@ -53,6 +53,9 @@ Roughly in order of implementation:
 * Write data types, parsers, and serializers for a human-readable string
   representation of Vty colors and styles to be used in theme files.
 
+* Write a routine to convert the parsed theme representation to a
+  `brick` attribute map.
+
 * Upgrade to the bidirectional API of `config-ini` to support reading
   and then re-writing theme files.
 
