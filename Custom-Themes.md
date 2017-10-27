@@ -52,6 +52,8 @@ Roughly in order of implementation:
 
 * Write data types, parsers, and serializers for a human-readable string
   representation of Vty colors and styles to be used in theme files.
+  E.g., `someElement.fg = blue`, `someElement.bg = black`,
+  `someElement.style = bold`, `someElement.style = [bold, underline]`.
 
 * Write a routine to convert the parsed theme representation to a
   `brick` attribute map.
