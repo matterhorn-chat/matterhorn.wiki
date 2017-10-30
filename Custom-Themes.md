@@ -26,14 +26,11 @@ Upgrade Path
   attributes. It'd be nice if all themes were fully specified, but
   that's not realistic because of this case. It'd also be nice if
   customizing a theme could be done by changing *only* the parts you
-  don't like and leaving the rest to default. As a result I propose that
-  a good way to deal with this is to require that every non-built-in
-  theme file specify a built-in theme as its fallback so that when the
-  non-built-in theme is missing attributes we know where to resolve
-  them. This preserves the invariant that every theme is fully specified
-  by virtue of having a built-in fallback. (We could go a step further
-  and let themes chain from other non-built-in themes but right now my
-  thinking is that that is overkill and not very usable.)
+  don't like and leaving the rest to default. The approach I'm taking
+  here is to let the user customize a theme. To do this the user
+  specifies both the base theme (using the current `theme` option) and
+  a customization file. The customization file's settings then override
+  the base theme.
 
 Features
 ========
