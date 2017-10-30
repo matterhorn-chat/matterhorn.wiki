@@ -57,24 +57,26 @@ Roughly in order of implementation:
   username attributes that are used for hash-based username
   highlighting.
 
-* Write data types, parsers, and serializers for a human-readable string
-  representation of Vty colors and styles to be used in theme files.
-  E.g., `someElement.fg = blue`, `someElement.bg = black`,
-  `someElement.style = bold`, `someElement.style = [bold, underline]`.
+* (done) Update `brick` with data types, parsers, and serializers for a
+  human-readable string representation of Vty colors and styles to be
+  used in theme files. E.g., `someElement.fg = blue`, `someElement.bg
+  = black`, `someElement.style = bold`, `someElement.style = [bold,
+  underline]`.
 
-* Write a routine to convert the parsed theme representation to a
+* (done) Write a routine to convert the parsed theme representation to a
   `brick` attribute map.
+
+* (done) Support loading themes from disk files in INI-file format. To do this,
+  we look at a new `themeCustomizationFile` configuration option. If
+  it is not an absolute path, treat it as a path *relative to the
+  location of the configuration file*. This allows users to put themes
+  in their Matterhorn configuration directories without having to
+  specify absolute paths, making the theme files relocatable. When we
+  load these customizations, they are applied to the theme named by the
+  `theme` option.
 
 * Upgrade to the bidirectional API of `config-ini` to support reading
   and then re-writing theme files.
-
-* Support loading themes from disk files in INI-file format. To do this,
-  if the `theme` configuration setting does not start with `builtin:`,
-  assume it is a disk file path. If it is not an absolute path, treat
-  it as a path *relative to the location of the configuration file*.
-  This allows users to put themes in their Matterhorn configuration
-  directories without having to specify absolute paths, making the theme
-  files relocatable.
 
 * Support creating theme disk files from the application's current theme
   configuration via a new command, `/save-theme <filename>`. Include in
