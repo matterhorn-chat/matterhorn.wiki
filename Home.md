@@ -30,3 +30,4 @@ Feature Pages
  * [[Multiple Sessions]]
  * [[Message Management]]
  * [[Custom Themes]]
+ * [[Error Handling]]
