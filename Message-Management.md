@@ -174,28 +174,28 @@ Relevant Tickets
 We are going to use the `Unknown message entries` approach described
 above. Our plan is as follows:
 
- * Add a new `Gap` constructor to the `Message` type to represent
+ * **[DONE]** Add a new `Gap` constructor to the `Message` type to represent
    message timeline discontinuities. The constructor must take a
    `UTCTime` (server time) to facilitate its sorting in the message
    sequence.
 
- * Upon startup, all channels implicitly contain a `Gap`.
+ * **[DONE]** Upon startup, all channels implicitly contain a `Gap`.
 
- * When we receive a notification that the user has been added to a new
+ * **[DONE]** When we receive a notification that the user has been added to a new
    channel, the new channel's message sequence should initially be
    `[Gap]`.
 
  * Upon websocket disconnection, all channels get a new `Gap` entry
    inserted at the end of their `Message` sequences.
 
- * Upon websocket reconnection or upon channel selection:
+ * **[DONE]** Upon websocket reconnection or upon channel selection:
 
    If the current channel (in the reconnection case) or the
    newly-selected channel (in the channel selection case) has a `Gap` as
    the most recent message entry, it undergoes discontinuity resolution
    where its most recent `Gap` entry causes a server message list fetch.
 
- * To resolve a gap upon reconnection, we will fetch messages backward
+ * **[DONE]** To resolve a gap upon reconnection, we will fetch messages backward
    in time from the discontinuity. If message fetching gets us messages
    that overlap with existing ones, the discontinuity will be removed.
    Otherwise it will be preserved.
@@ -206,7 +206,7 @@ above. Our plan is as follows:
      To deal with this we can store some additional status information
      in the channel state to help us track whether a fetch is pending.
 
- * When rendering gaps in the message sequence:
+ * **[DONE]** When rendering gaps in the message sequence:
    - Gaps at the end (the most recent entry of sequences) should be
      rendered if the client's connection state is "disconnected." In
      this case they should be rendered to indicate that the client is
