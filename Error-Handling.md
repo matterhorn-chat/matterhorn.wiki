@@ -10,7 +10,7 @@ Currently, any errors received (usually from the Mattermost server, but also fro
 
 Consider how to enhance error handling, including potential concepts like:
 
-  * Reporting errors in the channel they came from
+  * Reporting errors in the channel they came from. Generally speaking we need to preserve provenance/context to errors so we can report that context to the user.
   * Reporting errors in a special (dismissable/re-viewable) window instead of as channel messages
   * Ability to suppress errors (may require more information or handler projection into common async elements)
   * Provide more enhanced information related to an error to allow better diagnostics capabilities.
