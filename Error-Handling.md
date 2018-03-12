@@ -14,3 +14,13 @@ Consider how to enhance error handling, including potential concepts like:
   * Reporting errors in a special (dismissable/re-viewable) window instead of as channel messages
   * Ability to suppress errors (may require more information or handler projection into common async elements)
   * Provide more enhanced information related to an error to allow better diagnostics capabilities.
+
+Decisions
+=========
+
+We decided on improving our internal error representation and decoupling presentation from other concerns. Relevant tickets are:
+ * https://github.com/matterhorn-chat/matterhorn/issues/370
+ * https://github.com/matterhorn-chat/matterhorn/issues/369
+ * https://github.com/matterhorn-chat/matterhorn/issues/368
+
+We'll look at presentation/reporting of errors in the user interface once we have addressed the above tickets. We also want to look at how the ring buffer of internal events relates to logging infrastructure.
