@@ -6,6 +6,7 @@ Currently, any errors received (usually from the Mattermost server, but also fro
   * Error information may be scattered around in various channels and must be hunted down to be re-viewed.
   * Errors displayed using show are not pretty.  Example for invalid hostname on login (see https://github.com/matterhorn-chat/matterhorn/issues/358): `Error: Network.Socket.getAddrInfo (called with preferred socket type/protocol: AddrInfo {addrFlags = [AI_ADDRCONFIG], addrFamily = AF_UNSPEC, addrSocketType = Stream, addrProtocol = 6, addrAddress = <assumed to be undefined>, addrCanonName = <assumed to be undefined>}, host name: Just "mattermost.org.com", service name: Just "443"): does not exit (nodename nor servname provided, or not known)"`
   * Errors as a result of searching are not displayed until the search box is dismissed, and then they are displayed in the channel (to reproduce, enter "/search" with no arguments).
+  * Use reporting of errors could be assisted by the application, such as by a command or keybinding to dump errors to a file.
 
 Consider how to enhance error handling, including potential concepts like:
 
