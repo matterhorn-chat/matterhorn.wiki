@@ -23,8 +23,7 @@ Feature pages will provide some information about a feature proposal:
 Active Feature Pages
 ====================
 
- * [[Feature Backlog]]
-
+ * (Always active: [[Feature Backlog]])
  * [[Emoji Reactions]]
  * [[Channel History Search]]
  * [[Multiple Sessions]]
