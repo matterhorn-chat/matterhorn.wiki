@@ -20,14 +20,23 @@ Feature pages will provide some information about a feature proposal:
  * **Impact**: is there a good understanding of the impact of the new feature? (Required refactoring and redesign, etc.)
  * **Context**: what is the context any reader will need to understand how a feature needs to be implemented? This might include API references, specifications, blog posts, upstream developer exchanges, etc.
 
-Feature Pages
-=============
+Active Feature Pages
+====================
+
+ * [[Feature Backlog]]
 
  * [[Emoji Reactions]]
  * [[Channel History Search]]
+ * [[Multiple Sessions]]
+ * [[Error Handling]]
+ * [[Improved Markdown Handling]]
+
+Inactive Feature Pages
+======================
+
+These pages are for features that have been completed.
+
  * [[API V4 Code Generation]]
  * [[User Name Configurability]]
- * [[Multiple Sessions]]
  * [[Message Management]]
  * [[Custom Themes]]
- * [[Error Handling]]
