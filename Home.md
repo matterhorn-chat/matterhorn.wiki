@@ -29,6 +29,7 @@ Active Feature Pages
  * [[Multiple Sessions]]
  * [[Error Handling]]
  * [[Improved Markdown Handling]]
+ * [[Skylighting Syntax Files]]
 
 Inactive Feature Pages
 ======================
