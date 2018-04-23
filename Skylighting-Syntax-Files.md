@@ -13,7 +13,10 @@ the specifications be loaded manually from XML files on disk.
 
 This page is about capturing some details about how we want to deal with
 migrating to the new Skylighting core package that became available with
-version 0.7.
+version 0.7. Moving to Skylighting 0.7 entails bundling its XML syntax
+specifications with Matterhorn, which brings us out of violation with
+the GPL since those files will not be part of the binary and will be
+included with their own licensing terms.
 
 High-level concerns:
 
