@@ -65,7 +65,8 @@ the user. For this, I propose:
     a post using a particular syntax to format code) due to the time
     required to parse the XML files.
 
-  * The list of paths should be configurable but should default to:
+  * The list of paths should be configurable via a setting in the
+    confuration file but should default to:
     `~/.config/matterhorn/syntax`, `MH/syntax/`, where `MH` refers to
     the directory containing the `matterhorn` binary. This is because
     if we distribute the syntax files with Matterhorn, this behavior
