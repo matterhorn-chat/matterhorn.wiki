@@ -30,31 +30,32 @@ Approach
     buffer contents to the log file, and then begin appending log
     messages as they arrive from the program.
   * stop logging: close the log file.
-* The start and stop operations should emit additional output lines
-  indicating the beginning and end of the buffer flush as well as the
-  start or end of logging.
-* All log messages should be timestamped.  This can be done by the logging
-  thread (see below) upon reception instead of by the caller; the delta
-  between generation and incorporation is currently not a concern.
-* We'll use a Sequence to hold the internal buffer for efficient
-  modification.  The size of this buffer (in entries) should be a configuration
-  option with a reasonable default.
-* We'll have a logging thread responsible for owning the ring buffer and
-  managing output to the log file (when enabled). We'll need a channel
-  to that thread for sending logging protocol messages:
-  * log a message
-  * start logging to a disk file
+* DONE: The start and stop operations should emit additional output
+  lines indicating the beginning and end of the buffer flush as well as
+  the start or end of logging.
+* DONE: All log messages should be timestamped. This can be done by the
+  logging thread (see below) upon reception instead of by the caller;
+  the delta between generation and incorporation is currently not a
+  concern.
+* DONE: We'll use a Sequence to hold the internal buffer for efficient
+  modification.
+* The size of log buffer (in entries) should be a configuration option
+  with a reasonable default.
+* DONE: We'll have a logging thread responsible for owning the ring
+  buffer and managing output to the log file (when enabled). We'll need
+  a channel to that thread for sending logging protocol messages:
+  * DONE: log a message
+  * DONE: start logging to a disk file
   * stop logging to a disk file
-* We'll need a function `mhLog :: Tag -> Text -> MH ()` for logging. The
-  tag type is for classifying messages.
-* We'll add an implicit logging context to `MH`. The context can then be
-  manipulated with a combinator `withContext :: LogContext -> MH a -> MH
-  a`. The log context can include data relevant to any logging done in
-  the monadic action, such as channel ID. All log messages will include
-  a log context.
-* `mhError` and similar `MH` functions should be instrumented with calls
-  to `mhLog`.
-
+* DONE: We'll need a function `mhLog :: Tag -> Text -> MH ()` for
+  logging. The tag type is for classifying messages.
+* DONE: We'll add an implicit logging context to `MH`. The context can
+  then be manipulated with a combinator `withContext :: LogContext -> MH
+  a -> MH a`. The log context can include data relevant to any logging
+  done in the monadic action, such as channel ID. All log messages will
+  include a log context.
+* DONE: `mhError` and similar `MH` functions should be instrumented with
+  calls to `mhLog`.
 
 Various Considerations
 ----------------------
