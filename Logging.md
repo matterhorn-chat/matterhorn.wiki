@@ -30,8 +30,8 @@ Approach
   indicating the beginning and end of the buffer flush as well as the
   start or end of logging.
 * All log messages should be timestamped.
-* We'll use a CList to hold the internal buffer:
-  https://hackage.haskell.org/package/data-clist
+* We'll use a Sequence to hold the internal buffer for efficient
+  modification
 * We'll have a logging thread responsible for owning the ring buffer and
   managing output to the log file (when enabled). We'll need a channel
   to that thread for sending logging protocol messages:
