@@ -12,6 +12,9 @@ High-level Concerns
 * Recent messages should be available in an internal buffer regardless
   of whether logging is enabled. (Logging is "enabled" if log messages
   are being written to an external location such as a disk file.)
+* It should be possible to obtain a log of all recent events even if
+  logging to an output file wasn't fully enabled in order to help the
+  diagnosis of unusual situations.
 
 Approach
 --------
