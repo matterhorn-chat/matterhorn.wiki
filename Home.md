@@ -29,7 +29,7 @@ Active Feature Pages
  * [[Multiple Sessions]]
  * [[Error Handling]]
  * [[Improved Markdown Handling]]
- * [[Skylighting Syntax Files]]
+ * [[Logging]]
 
 Inactive Feature Pages
 ======================
@@ -40,3 +40,4 @@ These pages are for features that have been completed.
  * [[User Name Configurability]]
  * [[Message Management]]
  * [[Custom Themes]]
+ * [[Skylighting Syntax Files]]
