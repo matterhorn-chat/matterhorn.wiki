@@ -20,8 +20,9 @@ Approach
   approach that doesn't assign ordered levels to log messages, but rather
   assigns tags that are similar to levels (for categorization) but have
   no ordering relationship.
-* There will initially be no logging UI in the program itself. Instead,
-  we can add keybindings and commands to:
+* There will initially be no logging UI in the program itself (unless started
+  with a command-line flag such as `--log-enabled`). Instead there will be 
+  keybindings and commands added to perform the following:
   * start logging: open the log file for append, write the current ring
     buffer contents to the log file, and then begin appending log
     messages as they arrive from the program.
@@ -29,9 +30,12 @@ Approach
 * The start and stop operations should emit additional output lines
   indicating the beginning and end of the buffer flush as well as the
   start or end of logging.
-* All log messages should be timestamped.
+* All log messages should be timestamped.  This can be done by the logging
+  thread (see below) upon reception instead of by the caller; the delta
+  between generation and incorporation is currently not a concern.
 * We'll use a Sequence to hold the internal buffer for efficient
-  modification
+  modification.  The size of this buffer (in entries) should be a configuration
+  option with a reasonable default.
 * We'll have a logging thread responsible for owning the ring buffer and
   managing output to the log file (when enabled). We'll need a channel
   to that thread for sending logging protocol messages:
@@ -47,3 +51,15 @@ Approach
   a log context.
 * `mhError` and similar `MH` functions should be instrumented with calls
   to `mhLog`.
+
+
+Various Considerations
+----------------------
+
+* Two primary usage cases: assisting the development process and collecting information for user-reported issues.
+
+* In-app presentation of logging is fancier, but there are a number of ways this could be presented (e.g. live or modally), with varying impacts upon existing functionality, modals, keybindings, etc.  For simplicity, the initial approach will be focused on logging to a file which allows out-of-band display, filtering, and monitoring of the logging output.
+
+* Using Brick's suspend feature as a way to display the log buffer was determined as non-optimal because it only interrupts the display thread and not the other operational threads.
+
+* A potential future in-app presentation enhancement might be to create a pseudo-channel into which can display the logging buffer contents and allows all the standard message display functionality (scrolling, highlighting, etc.), and which can also be used to display errors instead of the current-channel injection methodology used by conventional Matterhorn.
