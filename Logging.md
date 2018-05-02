@@ -80,3 +80,21 @@ contents and allows all the standard message display functionality
 (scrolling, highlighting, etc.), and which can also be used to display
 errors instead of the current-channel injection methodology used by
 conventional Matterhorn.
+
+* The current implementation as of
+`f70d9da1a882b9dd4db59c92cc093f378520de1c` makes calls to
+`getCurrentTime` in `MH`. There is a concern that due to system I/O
+this could have a potentially significant runtime cost. Since we care
+about ensuring that event handlers don't block and execute as quickly
+as possible to keep input latency low, this could become a problem. We
+might need to check on whether this happens and explore alternatives,
+such as:
+  * Using an alternative library call to get the current time that
+    doesn't suffer from this problem, or
+  * Moving the call to `getCurrentTime` to the logging thread to avoid
+    paying that cost in the event handler. The trade-off in this case is
+    that we lose a little precision since the timestamp associated with
+    a log message is the time at which the message is removed from the
+    log thread queue rather than the time at which the log message was
+    constructed in the event handler, but this loss in precision might
+    be an acceptable loss given the performance impact.
