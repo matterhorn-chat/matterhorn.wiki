@@ -39,8 +39,8 @@ Approach
   concern.
 * DONE: We'll use a Sequence to hold the internal buffer for efficient
   modification.
-* The size of log buffer (in entries) should be a configuration option
-  with a reasonable default.
+* DONE: The size of log buffer (in entries) should be a configuration
+  option with a reasonable default.
 * DONE: We'll have a logging thread responsible for owning the ring
   buffer and managing output to the log file (when enabled). We'll need
   a channel to that thread for sending logging protocol messages:
