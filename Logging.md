@@ -24,7 +24,6 @@ Approach
   assigns tags that are similar to levels (for categorization) but have
   no ordering relationship.
 * DONE: There will initially be no logging UI in the program itself
-  (unless started with a command-line flag such as `--log-enabled`).
   Instead there will be keybindings and commands added to perform the
   following:
   * start logging: open the log file for append, write the current ring
