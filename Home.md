@@ -30,6 +30,7 @@ Active Feature Pages
  * [[Error Handling]]
  * [[Improved Markdown Handling]]
  * [[Logging]]
+ * [[Multi-Factor Authentication]]
 
 Inactive Feature Pages
 ======================
