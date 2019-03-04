@@ -7,17 +7,6 @@ implicitly posts messages in reply to that message thread.
 
 This page is about capturing ideas for a similar feature in Matterhorn.
 
-Options
--------
-
-UI options for a conversation include:
-
-1. Pop up a modal window similar to the web client with its own message
-editor and message listing.
-2. When switching to a conversation in a channel, replace the channel's
-message listing with the conversation messages.
-3. Treat conversations like "channels"; make them appear in the sidebar.
-
 Concerns
 --------
 
@@ -32,3 +21,48 @@ a user to have one active conversation at a time, which limits the
 usefulness of conversations. In addition the UI for conversations is
 limited in size, resulting in another way in which conversations feel
 second-class.
+
+Options
+-------
+
+UI options for a conversation include:
+
+1. Pop up a modal window similar to the web client with its own message
+editor and message listing.
+2. When switching to a conversation in a channel, replace the channel's
+message listing with the conversation messages.
+3. Treat conversations like "channels"; make them appear in the sidebar.
+
+Option (1): this option is closest to the web client in terms of
+behavior. To do this we'd need to generalize our message listing
+and editing machinery enough to instantiate it separately for the
+conversation view. This option also means that the user would have to
+*leave* the conversation to respond to other channel activity, and then
+come back, making for a jarring experience.
+
+Option (2): this option would allow for seamless conversation
+participation, but it isn't clear what the UX should be for leaving
+the conversation to go back to the channel. It also overloads the
+sidebar entry for the channel: should unread activity in the channel
+be indicated there? That seems like it would be confusing if the
+conversation itself didn't have unread activity.
+
+Option (3): this option would allow us to re-use all of our existing
+machinery (channel switching, fast selection, message data structures,
+input history processing) for conversations. It would allow conversation
+switching independently of channels and allow users to participate in
+multiple conversations. However, it also means that which conversations
+a user is "in" will need to be client-side state since there is no
+server API for indicating conversation participation. It also means
+that the sidebar's value type (currently ChannelListEntry) would
+need to be extended to indicate conversations. That isn't hard, but
+the consequence is that now, everywhere the "current channel ID" is
+needed, we can still get it -- but it might also come with additional
+conversation context (the root post ID of the conversation). It means
+that some state transformations that currently happen in channels might
+be nonsensical in a conversation context. So ChannelListEntry would need
+a new constructor for conversations, and a way to force the application
+to deal with the new distinction is to make currentChannelId return
+a new data type that we have to unpack to get the channel ID (and/or
+conversation post ID). Then, everywhere we deal with that data, update
+it to handle the case where we're in a conversation.
