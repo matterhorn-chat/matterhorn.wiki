@@ -66,3 +66,28 @@ to deal with the new distinction is to make currentChannelId return
 a new data type that we have to unpack to get the channel ID (and/or
 conversation post ID). Then, everywhere we deal with that data, update
 it to handle the case where we're in a conversation.
+
+On further exploration of (3) in the `refactor/channel-handles` and
+`experimental/logging-channel` branches, we found that using an abstract
+handle for channels may work well but:
+
+* whenever a channel ID from the server is needed, a channel handle must
+be created from it to bridge from the server's data (the ID) to our data
+(the handle).
+
+* whenever a channel handle is used, the usage may have to consider the
+particular kind of handle present and take different code paths. For
+example, the logging channel branch added a logging channel that should
+not respond the same way to the `/leave` command as a server channel
+will.
+
+* the on-disk format and in-memory representation of the input history
+both assume that input history is stored on a per server-channel basis,
+with server channel ID being the key into the data structure. With
+our own channel handles we'll want to store channel input history for
+other kinds of channels (e.g. logging or conversation channels) so the
+map will need to key on the channel handle type. This means that the
+on-disk format (currently the Read/Show instances for the input history
+map) will need to change to a versioned scheme that attempts to load
+the new version (keyed on handle) and fall back to the old to maintain
+compatibility with existing history files.
