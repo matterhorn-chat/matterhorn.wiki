@@ -171,23 +171,65 @@ Events of interest:
 
 * The user sends a message in a conversation
 
+  * The new message's root post ID is set to the post ID of the
+    conversation channel
+
+  * Explicit post replies in conversation channels are not supported
+
 * The program shuts down while the user is focused on a conversation
+
+  * The program updates the last run state to set its focused channel to
+    the conversation channel
 
 * The program starts up and the last run state indicates the user was
 focused on a conversation at the time of the last shutdown
 
+  * If the last run state indicates that the user was focused on a
+    conversation, determine whether that channel still exists and
+    whether the root post ID exists. If so, create the channel and
+    make it the initially focused channel. Otherwise fall back to Town
+    Square.
+
 * The program starts up and the local client state indicates the user
 was following one or more conversations
+
+  * The application reads a state file from disk indicating the channel
+    conversations that the user is following
 
 * The user input history needs to be preserved for a conversation
 channel
 
+  * The input history saved on disk needs to map channel handles to
+    input history rather than channel IDs to input history.
+
 * The user wants to "rename" a conversation
+
+  * The "/rename" command is intercepted by the client.
+
+    * If the channel is a conversation channel, update the local channel
+      name only.
+
+    * If the channel is not a conversation channel, send the rename
+      command to the server.
 
 * The user leaves a normal channel while also following one or more
 conversations in that channel
 
+  * The confirmation dialog box that appears when the user attempts to
+    leave the channel also indicates the list of conversations that will
+    automatically be closed if the user chooses to continue.
+  * All conversation channels are also closed and removed from the
+    sidebar.
+
 * The user runs the "focus" command with the name of a conversation
 channel
 
+  * The argument to the focus command is checked against the channel
+    names of the conversation channels for a match. We don't know what
+    to do about whitespace in the channel names here.
+
 * The user runs the "members" command in a conversation channel
+
+  * The authors of all posts in the conversation are collected and
+    presented in a dialog box similar to the one currently displayed by
+    "/members".
