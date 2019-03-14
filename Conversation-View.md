@@ -130,16 +130,31 @@ Events of interest:
 
   * The edited message is in a conversation the user is following
 
+    * The edit indicator for the message is set in the conversation
+      channel and the parent channel
+
+    * The unread indicator for the conversation channel is updated
+
   * The edited message is in a channel the user is in but is not in a
     conversation the user is following
+
+    * The unread status for the channel is set as usual
 
 * The server notifies the client that a message was deleted:
 
   * The deleted message is in a conversation the user is following but
     is not the root post for the conversation
 
+    * The message is marked as deleted in both the conversation channel
+      and parent channel
+
   * The deleted message is in a conversation the user is following and
     is the root post for the conversation
+
+    * The message and its thread children are marked as deleted in the
+      parent channel
+
+    * The conversation channel is deleted from the sidebar
 
   * The deleted message is in a channel the user is in but is not in a
     conversation the user is following
