@@ -102,9 +102,34 @@ Events of interest:
   * User enters message selection mode
   * User selects option to make a channel for the conversation
   * A new channel appears in the sidebar with the conversation's
-    messages appearing in it
+    messages appearing in it. The initial name of the channel is
+    something harmless like "Conversation <N>" and can be renamed by the
+    user later (see below)
   * Messages appearing in the conversation channel are displayed without
     reply parent messages
+
+  * Messages in the conversation displayed in the parent channel get
+    displayed differently:
+
+    * The root post for the conversation is displayed with a
+      conversation channel reference in the parent channel, e.g.,
+```
+ foo: this is the parent message
+   (See Conversation 2)
+```
+
+    * Other messages in the thread are not displayed in the parent
+      channel at all by default.
+
+    * If the user enters message selection mode in the parent channel
+      and selects the root post for the conversation, we can provide an
+      action to toggle the visibility of all of the other messages in
+      the conversation in the parent channel.
+
+    * Similarly, if the conversation messages are displayed in the
+      parent channel, in message selection mode we provide an action to
+      hide them, which causes all messages except for the root message
+      in the conversation to be hidden in the parent channel.
 
 * User wants to "leave" a conversation
 
@@ -114,14 +139,18 @@ Events of interest:
 
 * A new message arrives from the server:
 
-  * The new message is in a conversation the user is following
+  * If the new message is in a conversation the user is following:
 
     * The message is added to both the conversation's parent channel as
       well as the conversation-specific channel
-    * The unread indicator only for the conversation channel is modified
+    * New Messages lines for both channels should be updated for the new
+      message and should be independent of each other
+    * Only the sidebar unread indicator for the conversation channel
+      is modified and the sidebar unread indicator for the parent
+      channel is unaffected.
 
-  * The new message is in a channel the user is in but is not in a
-    conversation the user is following
+  * If the new message is in a channel the user is in but is not in a
+    conversation the user is following:
 
     * The message is added to the channel and the channel's unread
       status is updated
@@ -212,6 +241,13 @@ channel
     * If the channel is not a conversation channel, send the rename
       command to the server.
 
+* The client receives a notification that a server-side channel is
+renamed:
+
+  * The channel in question is renamed
+  * If the user is following any conversations in that channel, those
+    conversations' names are unaffected
+
 * The user leaves a normal channel while also following one or more
 conversations in that channel
 
@@ -220,6 +256,12 @@ conversations in that channel
     automatically be closed if the user chooses to continue.
   * All conversation channels are also closed and removed from the
     sidebar.
+
+* A channel of which the user is a member is deleted:
+
+  * If the user is participating in any conversations in that channel,
+    those conversation channels are also removed from the sidebar when
+    the parent channel is removed
 
 * The user runs the "focus" command with the name of a conversation
 channel
@@ -233,3 +275,52 @@ channel
   * The authors of all posts in the conversation are collected and
     presented in a dialog box similar to the one currently displayed by
     "/members".
+
+* The client disconnects:
+
+  * We still add an ending gap to all channels, including conversation
+    channels
+
+* The client reconnects:
+
+  * For each conversation channel, fetch the entire conversation for
+    each conversation channel rather than using gaps to manage the
+    channel contents.
+
+These events might not even be handled in the `master` branch so we
+should also check on how they get handled (if at all) today:
+
+* Another user that is participating in a conversation is deleted (which
+we observe with the `WMUserUpdated` websocket event)
+
+Operational Notes
+=================
+
+* We need to think about whether incoming messages get duplicated
+in a parent channel as well as conversation channel, or whether the
+conversation channel messages are always obtained by applying a filter
+to the messages of the parent channel
+
+* We need to think about how to deal with the versioning of the "last
+run state" and the conversation channel membership state
+
+* Due to the fact that the server API only allows us to fetch post
+threads wholesale, we suspect there won't be any "gap" mechanics for
+conversation channels
+
+  * In conversation channels we don't want to have the gap entry at the
+    beginning of the message history
+
+Server API Improvement Suggestions
+==================================
+
+* The `/channels/{channel_id}/posts` endpoint currently doesn't
+allow us to fetch messages scoped to a conversation the way the
+`/posts/{post_id}/thread` endpoint does. It would be great if these
+could be unified or combined so that we could ask for messages
+after/before a given message within a given thread.
+
+* Unrelated to conversations, but: the posts endpoint mentioned above
+has before/after endpoints that are *exclusive*. It would be great if
+they could be *inclusive* to help us avoid having to figure out which
+message to back up to when we are fetching older messages.
