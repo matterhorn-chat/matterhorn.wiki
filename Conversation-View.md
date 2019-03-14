@@ -91,3 +91,60 @@ on-disk format (currently the Read/Show instances for the input history
 map) will need to change to a versioned scheme that attempts to load
 the new version (keyed on handle) and fall back to the old to maintain
 compatibility with existing history files.
+
+Feature Sketch
+--------------
+
+Events of interest:
+
+* User wants to "join" a conversation
+
+* User wants to "leave" a conversation
+
+* A new message arrives from the server:
+
+  * The new message is in a conversation the user is following
+
+  * The new message is in a channel the user is in but is not in a
+    conversation the user is following
+
+* The server notifies the client that a message was edited:
+
+  * The edited message is in a conversation the user is following
+
+  * The edited message is in a channel the user is in but is not in a
+    conversation the user is following
+
+* The server notifies the client that a message was deleted:
+
+  * The deleted message is in a conversation the user is following but
+    is not the root post for the conversation
+
+  * The deleted message is in a conversation the user is following and
+    is the root post for the conversation
+
+  * The deleted message is in a channel the user is in but is not in a
+    conversation the user is following
+
+* The user sends a message in a conversation
+
+* The program shuts down while the user is focused on a conversation
+
+* The program starts up and the last run state indicates the user was
+focused on a conversation at the time of the last shutdown
+
+* The program starts up and the local client state indicates the user
+was following one or more conversations
+
+* The user input history needs to be preserved for a conversation
+channel
+
+* The user wants to "rename" a conversation
+
+* The user leaves a normal channel while also following one or more
+conversations in that channel
+
+* The user runs the "focus" command with the name of a conversation
+channel
+
+* The user runs the "members" command in a conversation channel
