@@ -99,14 +99,32 @@ Events of interest:
 
 * User wants to "join" a conversation
 
+  * User enters message selection mode
+  * User selects option to make a channel for the conversation
+  * A new channel appears in the sidebar with the conversation's
+    messages appearing in it
+  * Messages appearing in the conversation channel are displayed without
+    reply parent messages
+
 * User wants to "leave" a conversation
+
+  * User is focused on a conversation channel
+  * User runs either the "/leave" command or the "/hide" command and the
+    conversation channel is removed from the state
 
 * A new message arrives from the server:
 
   * The new message is in a conversation the user is following
 
+    * The message is added to both the conversation's parent channel as
+      well as the conversation-specific channel
+    * The unread indicator only for the conversation channel is modified
+
   * The new message is in a channel the user is in but is not in a
     conversation the user is following
+
+    * The message is added to the channel and the channel's unread
+      status is updated
 
 * The server notifies the client that a message was edited:
 
@@ -125,6 +143,16 @@ Events of interest:
 
   * The deleted message is in a channel the user is in but is not in a
     conversation the user is following
+
+* The user changes channels:
+
+  * Between conversations in the same parent channel
+
+  * Between conversations in different parent channels
+
+  * From a conversation in a channel to the parent channel
+
+  * From a channel to a conversation in that same channel
 
 * The user sends a message in a conversation
 
