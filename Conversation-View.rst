@@ -194,7 +194,7 @@ Events of interest:
   * From a conversation in a channel to the parent channel
   * From a channel to a conversation in that same channel
     * In all of the above cases, we need to figure out what the right
-      action should be w.r.t. updating channel metadata
+      action should be w.r.t. updating channel last-viewed metadata.
 
 * The user sends a message in a conversation
 
