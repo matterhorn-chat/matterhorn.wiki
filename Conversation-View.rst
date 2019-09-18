@@ -138,7 +138,7 @@ Events of interest:
 
 * A new message arrives from the server:
 
-  * If the new message is in a conversation the user is following:
+  * If the new message is in a conversation that the user is following:
 
     * The message is added to both the conversation's parent channel as
       well as the conversation-specific channel
@@ -190,19 +190,16 @@ Events of interest:
 * The user changes channels:
 
   * Between conversations in the same parent channel
-
   * Between conversations in different parent channels
-
   * From a conversation in a channel to the parent channel
-
   * From a channel to a conversation in that same channel
+    * In all of the above cases, we need to figure out what the right
+      action should be w.r.t. updating channel metadata
 
 * The user sends a message in a conversation
 
   * The new message's root post ID is set to the post ID of the
     conversation channel
-
-  * Explicit post replies in conversation channels are not supported
 
 * The program shuts down while the user is focused on a conversation
 
@@ -232,13 +229,8 @@ Events of interest:
 
 * The user wants to "rename" a conversation
 
-  * The "/rename" command is intercepted by the client.
-
-    * If the channel is a conversation channel, update the local channel
-      name only.
-
-    * If the channel is not a conversation channel, send the rename
-      command to the server.
+  * The "/rename-conversation" command is provided by the client to
+    change the name of a conversation channel.
 
 * The client receives a notification that a server-side channel is
   renamed:
@@ -265,9 +257,9 @@ Events of interest:
 * The user runs the "focus" command with the name of a conversation
   channel
 
-  * The argument to the focus command is checked against the channel
-    names of the conversation channels for a match. We don't know what
-    to do about whitespace in the channel names here.
+  * This is unsupported. Focus commands are only supported for channels
+    and users without spaces. To switch to a conversation, use ``C-g``
+    or ``C-n``/``C-p``.
 
 * The user runs the "members" command in a conversation channel
 
@@ -285,6 +277,46 @@ Events of interest:
   * For each conversation channel, fetch the entire conversation for
     each conversation channel rather than using gaps to manage the
     channel contents.
+
+* The user wants to run a script with ``/script`` in a conversation
+  channel:
+ 
+  * The script's output should operate as usual, with the output being
+    used to construct and send a message as part of the current thread.
+
+* The user wants to follow threads in private channels:
+
+  * The behavior should be exactly the same as with public channels.
+
+* The user wants to follow threads in private "group" channels:
+
+  * The behavior should be exactly the same as with public channels,
+    including hiding group channel conversations if the that group
+    channel is hidden, shown when it is shown, etc.
+
+* The user wants to follow threads in DM channels:
+
+  * The behavior should be exactly the same as with public channels,
+    including hiding DM channel conversations if the user for that DM
+    channel is hidden, shown when it is shown, etc.
+
+* A post is flagged:
+
+  * If the post is in a conversation the user is following, update its
+    flag status in both its original channel as well as the conversation
+    channel.
+
+* A post is edited:
+
+  * If the post is in a conversation the user is following, update its
+    edit status and content in both its original channel as well as the
+    conversation channel.
+
+* A post reaction is posted:
+
+  * If the post is in a conversation the user is following, update its
+    reactions in both its original channel as well as the conversation
+    channel.
 
 These events might not even be handled in the `master` branch so we
 should also check on how they get handled (if at all) today:
