@@ -112,11 +112,10 @@ Events of interest:
     displayed differently:
 
     * The root post for the conversation is displayed with a
-      conversation channel reference in the parent channel, e.g.,
-```
- foo: this is the parent message
-   (See Conversation 2)
-```
+      conversation channel reference in the parent channel, e.g.::
+
+       foo: this is the parent message
+         (See Conversation 2)
 
     * Other messages in the thread are not displayed in the parent
       channel at all by default.
@@ -314,7 +313,7 @@ conversation channels
 Server API Improvement Suggestions
 ==================================
 
-* The `/channels/{channel_id}/posts` endpoint currently doesn't
+* The ``/channels/{channel_id}/posts`` endpoint currently doesn't
 allow us to fetch messages scoped to a conversation the way the
 `/posts/{post_id}/thread` endpoint does. It would be great if these
 could be unified or combined so that we could ask for messages
