@@ -210,7 +210,7 @@ Events of interest:
     the conversation channel
 
 * The program starts up and the last run state indicates the user was
-focused on a conversation at the time of the last shutdown
+  focused on a conversation at the time of the last shutdown
 
   * If the last run state indicates that the user was focused on a
     conversation, determine whether that channel still exists and
@@ -241,14 +241,14 @@ channel
       command to the server.
 
 * The client receives a notification that a server-side channel is
-renamed:
+  renamed:
 
   * The channel in question is renamed
   * If the user is following any conversations in that channel, those
     conversations' names are unaffected
 
 * The user leaves a normal channel while also following one or more
-conversations in that channel
+  conversations in that channel
 
   * The confirmation dialog box that appears when the user attempts to
     leave the channel also indicates the list of conversations that will
@@ -263,7 +263,7 @@ conversations in that channel
     the parent channel is removed
 
 * The user runs the "focus" command with the name of a conversation
-channel
+  channel
 
   * The argument to the focus command is checked against the channel
     names of the conversation channels for a match. We don't know what
@@ -290,22 +290,22 @@ These events might not even be handled in the `master` branch so we
 should also check on how they get handled (if at all) today:
 
 * Another user that is participating in a conversation is deleted (which
-we observe with the `WMUserUpdated` websocket event)
+  we observe with the `WMUserUpdated` websocket event)
 
 Operational Notes
 =================
 
 * We need to think about whether incoming messages get duplicated
-in a parent channel as well as conversation channel, or whether the
-conversation channel messages are always obtained by applying a filter
-to the messages of the parent channel
+  in a parent channel as well as conversation channel, or whether the
+  conversation channel messages are always obtained by applying a filter
+  to the messages of the parent channel
 
 * We need to think about how to deal with the versioning of the "last
-run state" and the conversation channel membership state
+  run state" and the conversation channel membership state
 
 * Due to the fact that the server API only allows us to fetch post
-threads wholesale, we suspect there won't be any "gap" mechanics for
-conversation channels
+  threads wholesale, we suspect there won't be any "gap" mechanics for
+  conversation channels
 
   * In conversation channels we don't want to have the gap entry at the
     beginning of the message history
@@ -314,12 +314,12 @@ Server API Improvement Suggestions
 ==================================
 
 * The ``/channels/{channel_id}/posts`` endpoint currently doesn't
-allow us to fetch messages scoped to a conversation the way the
-`/posts/{post_id}/thread` endpoint does. It would be great if these
-could be unified or combined so that we could ask for messages
-after/before a given message within a given thread.
+  allow us to fetch messages scoped to a conversation the way the
+  ``/posts/{post_id}/thread`` endpoint does. It would be great if
+  these could be unified or combined so that we could ask for messages
+  after/before a given message within a given thread.
 
 * Unrelated to conversations, but: the posts endpoint mentioned above
-has before/after endpoints that are *exclusive*. It would be great if
-they could be *inclusive* to help us avoid having to figure out which
-message to back up to when we are fetching older messages.
+  has before/after endpoints that are *exclusive*. It would be great if
+  they could be *inclusive* to help us avoid having to figure out which
+  message to back up to when we are fetching older messages.
