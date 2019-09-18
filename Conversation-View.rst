@@ -28,9 +28,9 @@ Options
 UI options for a conversation include:
 
 1. Pop up a modal window similar to the web client with its own message
-editor and message listing.
+   editor and message listing.
 2. When switching to a conversation in a channel, replace the channel's
-message listing with the conversation messages.
+   message listing with the conversation messages.
 3. Treat conversations like "channels"; make them appear in the sidebar.
 
 Option (1): this option is closest to the web client in terms of
@@ -71,26 +71,26 @@ On further exploration of (3) in the `refactor/channel-handles` and
 `experimental/logging-channel` branches, we found that using an abstract
 handle for channels may work well but:
 
-* whenever a channel ID from the server is needed, a channel handle must
-be created from it to bridge from the server's data (the ID) to our data
-(the handle).
+* Whenever a channel ID from the server is needed, a channel handle must
+  be created from it to bridge from the server's data (the ID) to our
+  data (the handle).
 
-* whenever a channel handle is used, the usage may have to consider the
-particular kind of handle present and take different code paths. For
-example, the logging channel branch added a logging channel that should
-not respond the same way to the `/leave` command as a server channel
-will.
+* Whenever a channel handle is used, the usage may have to consider the
+  particular kind of handle present and take different code paths. For
+  example, the logging channel branch added a logging channel that
+  should not respond the same way to the `/leave` command as a server
+  channel will.
 
-* the on-disk format and in-memory representation of the input history
-both assume that input history is stored on a per server-channel basis,
-with server channel ID being the key into the data structure. With
-our own channel handles we'll want to store channel input history for
-other kinds of channels (e.g. logging or conversation channels) so the
-map will need to key on the channel handle type. This means that the
-on-disk format (currently the Read/Show instances for the input history
-map) will need to change to a versioned scheme that attempts to load
-the new version (keyed on handle) and fall back to the old to maintain
-compatibility with existing history files.
+* The on-disk format and in-memory representation of the input history
+  both assume that input history is stored on a per server-channel
+  basis, with server channel ID being the key into the data structure.
+  With our own channel handles we'll want to store channel input history
+  for other kinds of channels (e.g. logging or conversation channels) so
+  the map will need to key on the channel handle type. This means that
+  the on-disk format (currently the Read/Show instances for the input
+  history map) will need to change to a versioned scheme that attempts
+  to load the new version (keyed on handle) and fall back to the old to
+  maintain compatibility with existing history files.
 
 Feature Sketch
 --------------
@@ -219,13 +219,13 @@ Events of interest:
     Square.
 
 * The program starts up and the local client state indicates the user
-was following one or more conversations
+  was following one or more conversations
 
   * The application reads a state file from disk indicating the channel
     conversations that the user is following
 
 * The user input history needs to be preserved for a conversation
-channel
+  channel
 
   * The input history saved on disk needs to map channel handles to
     input history rather than channel IDs to input history.
