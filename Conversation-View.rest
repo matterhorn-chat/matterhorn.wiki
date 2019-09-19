@@ -364,11 +364,11 @@ Operational Notes
     in a conformant and unsurprising manner. Some possible thoughts on
     this include:
 
-    * local commands could use a different prefix than '/'
+    * local commands could use a different prefix than ``/``
 
     * any command could be prefixed with an "s:" to indicate it should
       be sent to the server instead of being handled locally (e.g.
-      "/s:fold-channel")
+      ``/s:fold-channel``)
 
 Server API Improvement Suggestions
 ==================================
