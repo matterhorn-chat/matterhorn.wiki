@@ -100,13 +100,13 @@ Events of interest:
 * User wants to "join" a conversation
 
   * User enters message selection mode
-  * User selects option to make a channel for the conversation
-  * A new channel appears in the sidebar with the conversation's
+  * [DONE] User selects option to make a channel for the conversation
+  * [DONE] A new channel appears in the sidebar with the conversation's
     messages appearing in it. The initial name of the channel is
     something harmless like "Conversation <N>" and can be renamed by the
     user later (see below)
-  * Messages appearing in the conversation channel are displayed without
-    reply parent messages
+  * [DONE] Messages appearing in the conversation channel are displayed
+    without reply parent messages
 
   * Messages in the conversation displayed in the parent channel get
     displayed differently:
@@ -132,18 +132,18 @@ Events of interest:
 
 * User wants to "leave" a conversation
 
-  * User is focused on a conversation channel
-  * User runs either the "/leave" command or the "/hide" command and the
-    conversation channel is removed from the state
+  * [DONE] User is focused on a conversation channel and runs either the
+    "/leave" command or the "/hide" command and the conversation channel
+    is removed from the state
 
 * A new message arrives from the server:
 
   * If the new message is in a conversation that the user is following:
 
-    * The message is added to both the conversation's parent channel as
-      well as the conversation-specific channel
-    * New Messages lines for both channels should be updated for the new
-      message and should be independent of each other
+    * [DONE] The message is added to both the conversation's parent
+      channel as well as the conversation-specific channel
+    * [DONE] New Messages lines for both channels should be updated for
+      the new message and should be independent of each other
     * Only the sidebar unread indicator for the conversation channel
       is modified and the sidebar unread indicator for the parent
       channel is unaffected.
@@ -151,41 +151,41 @@ Events of interest:
   * If the new message is in a channel the user is in but is not in a
     conversation the user is following:
 
-    * The message is added to the channel and the channel's unread
-      status is updated
+    * [DONE] The message is added to the channel and the channel's
+      unread status is updated
 
 * The server notifies the client that a message was edited:
 
   * The edited message is in a conversation the user is following
 
-    * The edit indicator for the message is set in the conversation
-      channel and the parent channel
+    * [DONE] The edit indicator for the message is set in the
+      conversation channel and the parent channel
 
     * The unread indicator for the conversation channel is updated
 
   * The edited message is in a channel the user is in but is not in a
     conversation the user is following
 
-    * The unread status for the channel is set as usual
+    * [DONE] The unread status for the channel is set as usual
 
 * The server notifies the client that a message was deleted:
 
   * The deleted message is in a conversation the user is following but
     is not the root post for the conversation
 
-    * The message is marked as deleted in both the conversation channel
-      and parent channel
+    * [DONE] The message is marked as deleted in both the conversation
+      channel and parent channel
 
   * The deleted message is in a conversation the user is following and
     is the root post for the conversation
 
-    * The message and its thread children are marked as deleted in the
-      parent channel
+    * [DONE] The message and its thread children are marked as deleted
+      in the parent channel
 
     * The conversation channel is deleted from the sidebar
 
-  * The deleted message is in a channel the user is in but is not in a
-    conversation the user is following
+  * [DONE] The deleted message is in a channel the user is in but is not
+    in a conversation the user is following
 
 * The user changes channels:
 
@@ -198,7 +198,7 @@ Events of interest:
 
 * The user sends a message in a conversation
 
-  * The new message's root post ID is set to the post ID of the
+  * [DONE] The new message's root post ID is set to the post ID of the
     conversation channel
 
 * The program shuts down while the user is focused on a conversation
@@ -229,15 +229,15 @@ Events of interest:
 
 * The user wants to "rename" a conversation
 
-  * The "/rename-conversation" command is provided by the client to
-    change the name of a conversation channel.
+  * [DONE] The "/rename-conversation" command is provided by the client
+    to change the name of a conversation channel.
 
 * The client receives a notification that a server-side channel is
   renamed:
 
-  * The channel in question is renamed
-  * If the user is following any conversations in that channel, those
-    conversations' names are unaffected
+  * [DONE] The channel in question is renamed
+  * [DONE] If the user is following any conversations in that channel,
+    those conversations' names are unaffected
 
 * The user leaves a normal channel while also following one or more
   conversations in that channel
@@ -257,9 +257,9 @@ Events of interest:
 * The user runs the "focus" command with the name of a conversation
   channel
 
-  * This is unsupported. Focus commands are only supported for channels
-    and users without spaces. To switch to a conversation, use ``C-g``
-    or ``C-n``/``C-p``.
+  * [DONE] This is unsupported. Focus commands are only supported for
+    channels and users without spaces. To switch to a conversation, use
+    ``C-g`` or ``C-n``/``C-p``.
 
 * The user runs the "members" command in a conversation channel
 
@@ -269,20 +269,20 @@ Events of interest:
 
 * The client disconnects:
 
-  * We still add an ending gap to all channels, including conversation
-    channels
+  * [DONE] We still add an ending gap to all channels, including
+    conversation channels
 
 * The client reconnects:
 
-  * For each conversation channel, fetch the entire conversation for
-    each conversation channel rather than using gaps to manage the
+  * [DONE] For each conversation channel, fetch the entire conversation
+    for each conversation channel rather than using gaps to manage the
     channel contents.
 
 * The user wants to run a script with ``/script`` in a conversation
   channel:
  
-  * The script's output should operate as usual, with the output being
-    used to construct and send a message as part of the current thread.
+  * [DONE] The script's output should operate as usual, with the output
+    being used to construct and send a message as part of the current thread.
 
 * The user wants to follow threads in private channels:
 
@@ -302,21 +302,21 @@ Events of interest:
 
 * A post is flagged:
 
-  * If the post is in a conversation the user is following, update its
-    flag status in both its original channel as well as the conversation
-    channel.
+  * [DONE] If the post is in a conversation the user is following,
+    update its flag status in both its original channel as well as the
+    conversation channel.
 
 * A post is edited:
 
-  * If the post is in a conversation the user is following, update its
-    edit status and content in both its original channel as well as the
-    conversation channel.
+  * [DONE] If the post is in a conversation the user is following,
+    update its edit status and content in both its original channel as
+    well as the conversation channel.
 
 * A post reaction is posted:
 
-  * If the post is in a conversation the user is following, update its
-    reactions in both its original channel as well as the conversation
-    channel.
+  * [DONE] If the post is in a conversation the user is following,
+    update its reactions in both its original channel as well as the
+    conversation channel.
 
 These events might not even be handled in the `master` branch so we
 should also check on how they get handled (if at all) today:
