@@ -182,7 +182,7 @@ Events of interest:
     * [DONE] The message and its thread children are marked as deleted
       in the parent channel
 
-    * The conversation channel is deleted from the sidebar
+    * [DONE] The conversation channel is deleted from the sidebar
 
   * [DONE] The deleted message is in a channel the user is in but is not
     in a conversation the user is following
