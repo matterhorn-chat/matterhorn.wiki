@@ -92,6 +92,12 @@ handle for channels may work well but:
   to load the new version (keyed on handle) and fall back to the old to
   maintain compatibility with existing history files.
 
+Status
+------
+
+The work described below is in progress on the
+``feature/conversation-view`` branch.
+
 Feature Sketch
 --------------
 
