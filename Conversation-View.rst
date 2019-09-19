@@ -242,9 +242,10 @@ Events of interest:
 * The user leaves a normal channel while also following one or more
   conversations in that channel
 
-  * The confirmation dialog box that appears when the user attempts to
-    leave the channel also indicates the list of conversations that will
-    automatically be closed if the user chooses to continue.
+  * [DONE] The confirmation dialog box that appears when the user
+    attempts to leave the channel also indicates the list of
+    conversations that will automatically be closed if the user chooses
+    to continue.
   * All conversation channels are also closed and removed from the
     sidebar.
 
