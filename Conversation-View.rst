@@ -263,9 +263,9 @@ Events of interest:
 
 * The user runs the "members" command in a conversation channel
 
-  * The authors of all posts in the conversation are collected and
-    presented in a dialog box similar to the one currently displayed by
-    "/members".
+  * [DONE] The authors of all posts in the conversation are collected
+    and presented in a dialog box similar to the one currently displayed
+    by "/members".
 
 * The client disconnects:
 
