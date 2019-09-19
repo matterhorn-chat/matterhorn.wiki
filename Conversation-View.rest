@@ -347,25 +347,28 @@ Operational Notes
   The current suggestions:
 
   * Command display/auto-completion currently only works for commands
-    known to Matterhorn; any unrecognized command is automatically forwarded
-    to the server just in case it's valid.  This creates a class of "hidden"
-    and unexpected commands.  It would be better to be able to extend the
-    auto-completion window with available server commands, including an
-    indicator of whether command is a Local-only effect or a Server-handled
-    command.  This helps several concerns, including overlap or impact of
-    commands (and possibly even using grayed-out/disabled auto-completion
-    for commands not valid for the current channel type).
+    known to Matterhorn; any unrecognized command is automatically
+    forwarded to the server just in case it's valid. This creates a
+    class of "hidden" and unexpected commands. It would be better to
+    be able to extend the auto-completion window with available server
+    commands, including an indicator of whether command is a Local-only
+    effect or a Server-handled command. This helps several concerns,
+    including overlap or impact of commands (and possibly even using
+    grayed-out/disabled auto-completion for commands not valid for the
+    current channel type).
 
-  * Schedule a meeting where the different server and client commands can
-    be reviewed and categorized (should this work in the client-only channel?
-    should this be ignored?  should this generate an error? etc.) to determine
-    if there are broad categories that can be handled in a conformant and
-    unsurprising manner.  Some possible thoughts on this include: 
+  * Schedule a meeting where the different server and client commands
+    can be reviewed and categorized (should this work in the client-only
+    channel? should this be ignored? should this generate an error?
+    etc.) to determine if there are broad categories that can be handled
+    in a conformant and unsurprising manner. Some possible thoughts on
+    this include:
 
     * local commands could use a different prefix than '/'
 
-    * any command could be prefixed with an "s:" to indicate it should be sent
-      to the server instead of being handled locally (e.g. "/s:fold-channel")
+    * any command could be prefixed with an "s:" to indicate it should
+      be sent to the server instead of being handled locally (e.g.
+      "/s:fold-channel")
 
 Server API Improvement Suggestions
 ==================================
