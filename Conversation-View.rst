@@ -150,9 +150,9 @@ Events of interest:
       channel as well as the conversation-specific channel
     * [DONE] New Messages lines for both channels should be updated for
       the new message and should be independent of each other
-    * Only the sidebar unread indicator for the conversation channel
-      is modified and the sidebar unread indicator for the parent
-      channel is unaffected.
+    * [DONE] Only the sidebar unread indicator for the conversation
+      channel is modified and the sidebar unread indicator for the
+      parent channel is unaffected.
 
   * If the new message is in a channel the user is in but is not in a
     conversation the user is following:
@@ -167,7 +167,8 @@ Events of interest:
     * [DONE] The edit indicator for the message is set in the
       conversation channel and the parent channel
 
-    * The unread indicator for the conversation channel is updated
+    * [DONE] The unread indicator for the conversation channel is
+      updated
 
   * The edited message is in a channel the user is in but is not in a
     conversation the user is following
@@ -199,8 +200,9 @@ Events of interest:
   * Between conversations in different parent channels
   * From a conversation in a channel to the parent channel
   * From a channel to a conversation in that same channel
-    * In all of the above cases, we need to figure out what the right
-      action should be w.r.t. updating channel last-viewed metadata.
+    * [DONE] In all of the above cases, we need to figure out what the
+      right action should be w.r.t. updating channel last-viewed
+      metadata.
 
 * The user sends a message in a conversation
 
@@ -252,8 +254,8 @@ Events of interest:
     attempts to leave the channel also indicates the list of
     conversations that will automatically be closed if the user chooses
     to continue.
-  * All conversation channels are also closed and removed from the
-    sidebar.
+  * [DONE] All conversation channels are also closed and removed from
+    the sidebar.
 
 * A channel of which the user is a member is deleted:
 
@@ -287,7 +289,7 @@ Events of interest:
 
 * The user wants to run a script with ``/script`` in a conversation
   channel:
- 
+
   * [DONE] The script's output should operate as usual, with the output
     being used to construct and send a message as part of the current thread.
 
@@ -297,15 +299,15 @@ Events of interest:
 
 * The user wants to follow threads in private "group" channels:
 
-  * The behavior should be exactly the same as with public channels,
-    including hiding group channel conversations if the that group
-    channel is hidden, shown when it is shown, etc.
+  * [DONE] The behavior should be exactly the same as with public
+    channels, including hiding group channel conversations if the that
+    group channel is hidden, shown when it is shown, etc.
 
 * The user wants to follow threads in DM channels:
 
-  * The behavior should be exactly the same as with public channels,
-    including hiding DM channel conversations if the user for that DM
-    channel is hidden, shown when it is shown, etc.
+  * [DONE] The behavior should be exactly the same as with public
+    channels, including hiding DM channel conversations if the user for
+    that DM channel is hidden, shown when it is shown, etc.
 
 * A post is flagged:
 
