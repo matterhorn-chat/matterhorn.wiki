@@ -352,8 +352,8 @@ Operational Notes
     beginning of the message history
 
 * We need to determine the impact of existing commands (either local or
-  server-based) on ephemeral client-only channels like conversation view.  
-  The current suggestions:
+  server-based) on ephemeral client-only channels like conversation
+  view. The current suggestions:
 
   * Command display/auto-completion currently only works for commands
     known to Matterhorn; any unrecognized command is automatically
