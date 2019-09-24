@@ -223,11 +223,11 @@ Events of interest:
     make it the initially focused channel. Otherwise fall back to Town
     Square.
 
-* The program starts up and the local client state indicates the user
-  was following one or more conversations
+* The program starts up and the server state indicates the user was
+  following one or more conversations
 
-  * The application reads a state file from disk indicating the channel
-    conversations that the user is following
+  * [DONE] The application reads server preferences indicating the
+    channel conversations that the user is following
 
 * The user input history needs to be preserved for a conversation
   channel
