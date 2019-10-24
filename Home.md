@@ -31,6 +31,7 @@ Active Feature Pages
  * [[Improved Markdown Handling]]
  * [[Multi-Factor Authentication]]
  * [[Conversation View]]
+ * [[LocalMessageReference]]
 
 Inactive Feature Pages
 ======================
