@@ -1,5 +1,20 @@
+Purpose and Context
+-------------------
 
-This page is about improving Matterhorn's logging infrastructure.
+Logging in Matterhorn is something performed in a specific instance and controlled by the user; it does not interact with `syslog()` or other system-wide logging.  Matterhorn logging is intended to record a stream of internal events for either local development debugging, or diagnosing an issue encountered by a user.
+
+General logging can be done via either a startup argument, which specifies a filename to log to, or via the `/log-start` command.  In both cases, the user specifies the specific file to log to and therefore have full control and opportunity to inspect and redact that file before sharing the information.
+
+In addition there is the `/log-snapshot` command. This is especially useful in cases where something unexpected has occurred.  Matterhorn will internally maintain an in-memory ring buffer of the latest messages that would normally have been logged.  The `/log-snapshot <path>` command will dump that ring buffer to the specified file.  This is very useful to log the most recent events: just after noticing a problem.
+
+Users can type the `/log` command prefix in Matterhorn and see the set of logging commands available.
+
+The Matterhorn logging is generally intended as a debugging/diagnostic tool for the developers.  Any concern about sensitive information is handled by writing the information to this file, that the user can then edit or remove information from before (for example) providing to the development team to diagnose an issue; something which would be a bit more difficult to do with a screenshot.  File-based logging also provides a historical context of events leading up to the actual error which a screenshot display of an error would not provide.
+
+Matterhorn generally does not log information that is known to be sensitive (e.g. passwords), but we don't always control the information that gets placed into exceptions and error messages, so this methodology provides an additional layer of inspection for the user before information leaves their local environment.
+
+Design and Implementation
+-------------------------
 
 High-level Concerns
 -------------------
