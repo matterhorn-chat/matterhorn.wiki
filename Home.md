@@ -24,6 +24,7 @@ Active Feature Pages
 ====================
 
  * (Always active: [[Feature Backlog]])
+ * [[Mouse Support]]
  * [[Emoji Reactions]]
  * [[Channel History Search]]
  * [[Multiple Sessions]]
