@@ -29,7 +29,6 @@ Active Feature Pages
  * [[Channel History Search]]
  * [[Multiple Sessions]]
  * [[Error Handling]]
- * [[Improved Markdown Handling]]
  * [[Multi-Factor Authentication]]
  * [[Conversation View]]
  * [[LocalMessageReference]]
@@ -45,3 +44,4 @@ These pages are for features that have been completed.
  * [[Custom Themes]]
  * [[Skylighting Syntax Files]]
  * [[Logging]]
+ * [[Improved Markdown Handling]]
